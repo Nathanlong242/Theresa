@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theresa's Cozy Christmas - Warmth, Love & Holiday Magic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --christmas-red: #c41e3a;
+            --christmas-red-dark: #8b0000;
+            --christmas-green: #228b22;
+            --christmas-green-dark: #145214;
+            --gold: #d4a853;
+            --gold-light: #f0d890;
+            --cream: #fdf8f3;
+            --cream-warm: #f9f0e5;
+            --brown-warm: #8b5a2b;
+            --text-dark: #2c1810;
+            --text-warm: #5c4033;
+            --snow: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Soft warm glow */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(196, 30, 58, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(34, 139, 34, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Snowflakes */
+        .snowflake {
+            position: fixed;
+            color: white;
+            font-size: 1em;
+            pointer-events: none;
+            z-index: 1;
+            animation: snowfall 15s infinite linear;
+            opacity: 0.7;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+        }
+        
+        @keyframes snowfall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 25px 20px;
+        }
+        
+        /* Header - Christmas card style */
+        .header {
+            text-align: center;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            background: linear-gradient(180deg, var(--christmas-red) 0%, var(--christmas-red-dark) 100%);
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(196, 30, 58, 0.3);
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        
+        .header-holly {
+            position: absolute;
+            font-size: 2em;
+        }
+        
+        .header-holly.left { top: 15px; left: 20px; }
+        .header-holly.right { top: 15px; right: 20px; }
+        
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5em;
+            color: white;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4em;
+            color: var(--gold-light);
+            font-style: italic;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .tagline {
+            font-size: 1em;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Navigation */
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: white;
+            color: var(--christmas-red);
+            border: 2px solid var(--christmas-red);
+            padding: 12px 22px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: var(--christmas-red);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(196, 30, 58, 0.3);
+        }
+        
+        .nav-btn.active {
+            background: var(--christmas-green);
+            color: white;
+            border-color: var(--christmas-green);
+        }
+        
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--cream-warm);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--christmas-red), var(--christmas-green), var(--gold), var(--christmas-green), var(--christmas-red));
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.7em;
+            color: var(--christmas-red);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        /* Recipe card style */
+        .recipe-card {
+            background: var(--cream-warm);
+            border: 2px dashed var(--brown-warm);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+        }
+        
+        .recipe-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2em;
+            color: var(--christmas-red);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .recipe-content {
+            font-size: 1.05em;
+            line-height: 1.8;
+            color: var(--text-warm);
+        }
+        
+        .generate-btn {
+            display: block;
+            margin: 25px auto;
+            background: var(--christmas-green);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(34, 139, 34, 0.3);
+        }
+        
+        .generate-btn:hover {
+            background: var(--christmas-red);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(196, 30, 58, 0.3);
+        }
+        
+        /* Christmas grid */
+        .christmas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-top: 25px;
+        }
+        
+        .christmas-item {
+            background: var(--snow);
+            border: 2px solid var(--christmas-green);
+            border-radius: 15px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .christmas-item:hover {
+            background: white;
+            border-color: var(--christmas-red);
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(196, 30, 58, 0.15);
+        }
+        
+        .item-icon {
+            font-size: 2.5em;
+            margin-bottom: 12px;
+            display: block;
+        }
+        
+        .item-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1em;
+            color: var(--christmas-green);
+            font-weight: 600;
+        }
+        
+        .item-desc {
+            font-size: 0.9em;
+            color: var(--text-warm);
+            margin-top: 5px;
+        }
+        
+        /* Dog section */
+        .dog-card {
+            background: linear-gradient(135deg, rgba(139, 90, 43, 0.1) 0%, rgba(212, 168, 83, 0.1) 100%);
+            border: 3px solid var(--gold);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            margin: 25px 0;
+        }
+        
+        .dog-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+            display: block;
+            animation: wagTail 1s infinite ease-in-out;
+        }
+        
+        @keyframes wagTail {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        .dog-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3em;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        /* Quote box */
+        .quote-box {
+            background: white;
+            border-left: 5px solid var(--christmas-red);
+            border-radius: 0 15px 15px 0;
+            padding: 30px 35px;
+            margin: 25px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25em;
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-style: italic;
+        }
+        
+        .quote-source {
+            font-size: 0.95em;
+            color: var(--christmas-green);
+            margin-top: 15px;
+            font-weight: 600;
+            text-align: right;
+        }
+        
+        /* Mom appreciation list */
+        .mom-list {
+            margin-top: 20px;
+        }
+        
+        .mom-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid var(--cream-warm);
+            transition: all 0.3s ease;
+        }
+        
+        .mom-item:last-child {
+            border-bottom: none;
+        }
+        
+        .mom-item:hover {
+            background: var(--snow);
+            padding-left: 20px;
+            border-radius: 10px;
+        }
+        
+        .mom-icon {
+            font-size: 1.8em;
+        }
+        
+        .mom-text {
+            font-size: 1.05em;
+            color: var(--text-warm);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 50px 35px;
+            margin-top: 50px;
+            background: linear-gradient(180deg, var(--christmas-green) 0%, var(--christmas-green-dark) 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(34, 139, 34, 0.3);
+        }
+        
+        .footer-ornament {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .footer-message {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5em;
+            color: white;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .footer p {
+            font-size: 1.1em;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 10px;
+        }
+        
+        .footer-holly {
+            margin-top: 25px;
+            font-size: 1.8em;
+            letter-spacing: 15px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5em;
+            }
+            
+            .nav-btn {
+                padding: 10px 18px;
+                font-size: 0.85em;
+            }
+            
+            .card {
+                padding: 25px 20px;
+            }
+            
+            .christmas-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <span class="header-holly left">🎄</span>
+            <span class="header-holly right">🎄</span>
+            <h1 class="title">Theresa's Cozy Christmas</h1>
+            <p class="subtitle">Heart of the Home • Maker of Magic</p>
+            <p class="tagline">Where warmth, love, and holiday spirit come together</p>
+        </header>
+        
+        <nav class="nav">
+            <button class="nav-btn active" onclick="showSection('christmas', this)">🎄 Christmas Joy</button>
+            <button class="nav-btn" onclick="showSection('kitchen', this)">🍪 Kitchen Magic</button>
+            <button class="nav-btn" onclick="showSection('dogs', this)">🐕 Furry Friends</button>
+            <button class="nav-btn" onclick="showSection('heart', this)">💕 Heart & Home</button>
+        </nav>
+        
+        <!-- Christmas Joy Section -->
+        <section id="christmas" class="section active">
+            <div class="card">
+                <h2 class="card-title">🎄 The Magic of Christmas</h2>
+                <p style="font-size: 1.05em; color: var(--text-warm); line-height: 1.7; margin-bottom: 15px;">
+                    Christmas is more than decorations and presents—it's the warmth we create, the traditions we keep, and the love we share.
+                </p>
+                
+                <div class="christmas-grid">
+                    <div class="christmas-item">
+                        <span class="item-icon">🎁</span>
+                        <div class="item-name">Gift of Giving</div>
+                        <div class="item-desc">Joy in every wrapped surprise</div>
+                    </div>
+                    <div class="christmas-item">
+                        <span class="item-icon">🕯️</span>
+                        <div class="item-name">Candlelight</div>
+                        <div class="item-desc">Warm glow of the season</div>
+                    </div>
+                    <div class="christmas-item">
+                        <span class="item-icon">🎶</span>
+                        <div class="item-name">Carols</div>
+                        <div class="item-desc">Songs that warm the soul</div>
+                    </div>
+                    <div class="christmas-item">
+                        <span class="item-icon">👨‍👩‍👧</span>
+                        <div class="item-name">Family Time</div>
+                        <div class="item-desc">The greatest gift of all</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title">✨ Holiday Warmth</h2>
+                <div class="quote-box">
+                    <div class="quote-text" id="christmas-quote">
+                        "Christmas is not as much about opening presents as it is about opening our hearts."
+                    </div>
+                    <div class="quote-source" id="christmas-source">— Janice Maeditere</div>
+                </div>
+                <button class="generate-btn" onclick="generateChristmasQuote()">🎄 More Holiday Warmth 🎄</button>
+            </div>
+        </section>
+        
+        <!-- Kitchen Magic Section -->
+        <section id="kitchen" class="section">
+            <div class="card">
+                <h2 class="card-title">🍪 Kitchen Magic</h2>
+                <p style="font-size: 1.05em; color: var(--text-warm); line-height: 1.7; margin-bottom: 15px;">
+                    The kitchen is where magic happens—where recipes become memories and meals become moments of connection.
+                </p>
+                
+                <div class="recipe-card">
+                    <div class="recipe-title" id="recipe-title">Recipe for Holiday Happiness</div>
+                    <div class="recipe-content" id="recipe-content">
+                        <strong>Ingredients:</strong><br>
+                        • 2 cups of family laughter<br>
+                        • 1 generous helping of cozy traditions<br>
+                        • A sprinkle of twinkling lights<br>
+                        • Endless amounts of love<br><br>
+                        <strong>Instructions:</strong><br>
+                        Mix all ingredients in the warmth of your kitchen. Let the aroma of good food fill the house. Serve with hugs and enjoy together.
+                    </div>
+                </div>
+                <button class="generate-btn" onclick="generateRecipe()">🍳 New Recipe Card 🍳</button>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title">🥘 The Joy of Cooking</h2>
+                <div class="christmas-grid">
+                    <div class="christmas-item">
+                        <span class="item-icon">🍪</span>
+                        <div class="item-name">Baking</div>
+                        <div class="item-desc">Sweet treats made with love</div>
+                    </div>
+                    <div class="christmas-item">
+                        <span class="item-icon">🍲</span>
+                        <div class="item-name">Comfort Food</div>
+                        <div class="item-desc">Warming hearts and tummies</div>
+                    </div>
+                    <div class="christmas-item">
+                        <span class="item-icon">☕</span>
+                        <div class="item-name">Hot Cocoa</div>
+                        <div class="item-desc">With extra marshmallows</div>
+                    </div>
+                    <div class="christmas-item">
+                        <span class="item-icon">🎂</span>
+                        <div class="item-name">Celebrations</div>
+                        <div class="item-desc">Every dish tells a story</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Furry Friends Section -->
+        <section id="dogs" class="section">
+            <div class="card">
+                <h2 class="card-title">🐕 Furry Family Members</h2>
+                <p style="font-size: 1.05em; color: var(--text-warm); line-height: 1.7; margin-bottom: 15px;">
+                    Dogs aren't just pets—they're family members who teach us about unconditional love, living in the moment, and the pure joy of a wagging tail.
+                </p>
+                
+                <div class="dog-card">
+                    <span class="dog-icon">🐕</span>
+                    <div class="dog-text">
+                        "The world would be a nicer place if everyone had the ability to love as unconditionally as a dog."
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title">🦴 Why Dogs Are the Best</h2>
+                <div class="mom-list">
+                    <div class="mom-item">
+                        <span class="mom-icon">💕</span>
+                        <div class="mom-text">They love you no matter what kind of day you've had</div>
+                    </div>
+                    <div class="mom-item">
+                        <span class="mom-icon">🎉</span>
+                        <div class="mom-text">Every homecoming is the best moment of their day</div>
+                    </div>
+                    <div class="mom-item">
+                        <span class="mom-icon">🛋️</span>
+                        <div class="mom-text">Perfect snuggle buddies for cozy evenings</div>
+                    </div>
+                    <div class="mom-item">
+                        <span class="mom-icon">😊</span>
+                        <div class="mom-text">They remind us to find joy in simple things</div>
+                    </div>
+                    <div class="mom-item">
+                        <span class="mom-icon">🏃</span>
+                        <div class="mom-text">Great motivators for walks and fresh air</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Heart & Home Section -->
+        <section id="heart" class="section">
+            <div class="card">
+                <h2 class="card-title">💕 The Heart of the Family</h2>
+                <p style="font-size: 1.05em; color: var(--text-warm); line-height: 1.7; margin-bottom: 15px;">
+                    Being an involved mom means a thousand little acts of love every day—the ones that often go unnoticed but never go unfelt.
+                </p>
+                
+                <div class="mom-list">
+                    <div class="mom-item">
+                        <span class="mom-icon">🏠</span>
+                        <div class="mom-text">Creating a home filled with warmth and welcome</div>
+                    </div>
+                    <div class="mom-item">
+                        <span class="mom-icon">👂</span>
+                        <div class="mom-text">Always there to listen, support, and encourage</div>
+                    </div>
+                    <div class="mom-item">
+                        <span class="mom-icon">🍽️</span>
+                        <div class="mom-text">Keeping everyone fed, happy, and cared for</div>
+                    </div>
+                    <div class="mom-item">
+                        <span class="mom-icon">💪</span>
+                        <div class="mom-text">The strength that holds everything together</div>
+                    </div>
+                    <div class="mom-item">
+                        <span class="mom-icon">✨</span>
+                        <div class="mom-text">Making ordinary days feel special</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title">🎁 A Gift of Words</h2>
+                <div class="quote-box">
+                    <div class="quote-text">
+                        Theresa, you're the warmth that makes a house a home, the love that makes a family strong, and the care that makes everyone feel seen and valued.
+                        <br><br>
+                        This Christmas and always, thank you for all the ways—big and small—that you make life sweeter for everyone around you.
+                    </div>
+                    <div class="quote-source">— Merry Christmas with love! 🎄</div>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="footer">
+            <span class="footer-ornament">🎄</span>
+            <p class="footer-message">Merry Christmas, Theresa!</p>
+            <p>May your holidays be filled with warmth, laughter, and puppy kisses.</p>
+            <p>Here's to cozy moments and sweet memories!</p>
+            <div class="footer-holly">🎁 ❄️ 🎄 ❄️ 🎁</div>
+        </footer>
+    </div>
+    
+    <script>
+        // Create snowflakes
+        function createSnowflakes() {
+            const flakes = ['❄', '❅', '❆', '✻', '✼'];
+            for (let i = 0; i < 30; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+                flake.style.left = Math.random() * 100 + '%';
+                flake.style.fontSize = (Math.random() * 1 + 0.5) + 'em';
+                flake.style.animationDelay = Math.random() * 15 + 's';
+                flake.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                document.body.appendChild(flake);
+            }
+        }
+        
+        createSnowflakes();
+        
+        // Navigation
+        function showSection(sectionId, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            btn.classList.add('active');
+        }
+        
+        // Christmas quotes
+        const christmasQuotes = [
+            { quote: "Christmas is not as much about opening presents as it is about opening our hearts.", source: "Janice Maeditere" },
+            { quote: "The best of all gifts around any Christmas tree: the presence of a happy family all wrapped up in each other.", source: "Burton Hillis" },
+            { quote: "Christmas waves a magic wand over this world, and behold, everything is softer and more beautiful.", source: "Norman Vincent Peale" },
+            { quote: "Christmas is a day of meaning and traditions, a special day spent in the warm circle of family and friends.", source: "Margaret Thatcher" },
+            { quote: "At Christmas, all roads lead home.", source: "Marjorie Holmes" },
+            { quote: "The joy of brightening other lives becomes for us the magic of the holidays.", source: "W.C. Jones" },
+            { quote: "Christmas is the spirit of giving without a thought of getting.", source: "Thomas S. Monson" },
+            { quote: "Blessed is the season which engages the whole world in a conspiracy of love.", source: "Hamilton Wright Mabie" },
+            { quote: "Christmas is doing a little something extra for someone.", source: "Charles M. Schulz" },
+            { quote: "The best way to spread Christmas cheer is singing loud for all to hear.", source: "Buddy the Elf" }
+        ];
+        
+        function generateChristmasQuote() {
+            const q = christmasQuotes[Math.floor(Math.random() * christmasQuotes.length)];
+            document.getElementById('christmas-quote').textContent = `"${q.quote}"`;
+            document.getElementById('christmas-source').textContent = `— ${q.source}`;
+        }
+        
+        // Recipe cards
+        const recipes = [
+            {
+                title: "Recipe for Holiday Happiness",
+                content: `<strong>Ingredients:</strong><br>• 2 cups of family laughter<br>• 1 generous helping of cozy traditions<br>• A sprinkle of twinkling lights<br>• Endless amounts of love<br><br><strong>Instructions:</strong><br>Mix all ingredients in the warmth of your kitchen. Let the aroma of good food fill the house. Serve with hugs and enjoy together.`
+            },
+            {
+                title: "Recipe for a Perfect Day",
+                content: `<strong>Ingredients:</strong><br>• 1 slow morning with coffee<br>• A dash of good music<br>• 2 cups of quality time<br>• A pinch of spontaneity<br><br><strong>Instructions:</strong><br>Start with a relaxed pace. Add in your favorite people. Stir in moments of laughter. Let simmer until hearts are full.`
+            },
+            {
+                title: "Recipe for Cozy Evenings",
+                content: `<strong>Ingredients:</strong><br>• 1 warm blanket<br>• 2 happy pups at your feet<br>• 1 cup of something warm<br>• A good movie or book<br><br><strong>Instructions:</strong><br>Combine all ingredients on the couch. Add snacks as desired. Let relaxation set in. Best enjoyed with family.`
+            },
+            {
+                title: "Recipe for Making Memories",
+                content: `<strong>Ingredients:</strong><br>• Quality time with loved ones<br>• A camera to capture moments<br>• Willingness to be silly<br>• Open hearts and minds<br><br><strong>Instructions:</strong><br>Put away distractions. Be fully present. Laugh often. These memories will keep warming your heart for years.`
+            },
+            {
+                title: "Recipe for Home Sweet Home",
+                content: `<strong>Ingredients:</strong><br>• Welcoming smiles at the door<br>• Delicious aromas from the kitchen<br>• Comfortable spaces to gather<br>• Love in every corner<br><br><strong>Instructions:</strong><br>Fill rooms with warmth and care. Add personal touches everywhere. Stir with dedication. Result: a home everyone loves.`
+            }
+        ];
+        
+        function generateRecipe() {
+            const r = recipes[Math.floor(Math.random() * recipes.length)];
+            document.getElementById('recipe-title').textContent = r.title;
+            document.getElementById('recipe-content').innerHTML = r.content;
+        }
+    </script>
+</body>
+</html>
